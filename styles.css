@@ -1,0 +1,231 @@
+/* PALETA CYBERPUNK (VERDE, NARANJA Y AMARILLO) */
+:root {
+    --bg-principal: #0a0d14;         /* Negro azulado profundo */
+    --bg-tarjeta: #141923;           /* Gris oscuro para componentes */
+    --accent-neon: #39ff14;          /* Verde neón para llamadas principales */
+    --accent-secundario: #ff9900;    /* Naranja eléctrico para destaques */
+    --texto-principal: #ffffff;
+    --texto-secundario: #94a3b8;     
+    --color-foco: #ffff00;           /* Amarillo eléctrico para navegación por teclado */
+    --color-exito: #00ff66;          /* Verde neón brillante para modo oscuro */
+    --color-error: #ff3333;
+    --gradiente-gamer: linear-gradient(135deg, #39ff14 0%, #ff9900 100%);
+    --texto-boton: #000000;          /* Letras negras para el modo oscuro */
+}
+
+/* Variables del Modo Claro Adaptativo */
+[data-theme="light"] {
+    --bg-principal: #f1f5f9;
+    --bg-tarjeta: #ffffff;
+    --accent-neon: #1d4ed8;          /* Azul para combinar con el estilo */
+    --accent-secundario: #6d28d9;    /* Violeta para los títulos en modo claro */
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --color-foco: #b91c1c;           
+    --gradiente-gamer: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+    --texto-boton: #ffffff;          /* Letras blancas para el modo claro */
+    --color-exito: #15803d;          /* Verde bosque para modo claro */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* BARRA DE NAVEGACIÓN SUPERIOR */
+header {
+    background-color: var(--bg-tarjeta);
+    border-bottom: 2px solid #1e293b;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 600;
+}
+
+.nav-links a:hover, .nav-links a[aria-current="page"] {
+    color: var(--accent-neon);
+}
+
+.btn-theme {
+    background: transparent;
+    color: var(--accent-neon);
+    border: 2px solid var(--accent-neon);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-theme:hover {
+    background-color: var(--accent-neon);
+    color: #000000;
+}
+
+/* PANTALLA DE LOGIN TOTALMENTE CENTRADA */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+}
+
+.login-card {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid #1e293b;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    border: 1px solid var(--texto-secundario);
+}
+
+/* ENLACES DE RETROCEDER INTERACTIVOS */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-secundario);
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* REJILLA DE JUEGOS Y SALAS */
+.grid-salas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.tarjeta-sala {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 0;                     /* Quitamos el padding global */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, border-color 0.2s;
+    
+    /* Centramos todo el contenido interno de la tarjeta */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;                /* Aseguramos que la imagen respete los bordes */
+}
+
+.tarjeta-sala:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-neon);
+    box-shadow: 0 8px 20px rgba(57, 255, 20, 0.15);
+}
+
+/* ESTILOS DE LA IMAGEN EN LA TARJETA (LA NUEVA MAGIA) */
+.img-juego {
+    width: 100%;                     /* Ancho total de la tarjeta */
+    height: auto;                    /* Mantiene la proporción para ver toda la imagen */
+    max-height: 250px;               /* Límite para que no se deforme demasiado en tarjetas altas */
+    object-fit: cover;               /* Adapta la imagen sin estirarla */
+    border-bottom: 2px solid #1e293b; /* Separa la imagen del contenido */
+    display: block;                  /* Evita espacios extraños */
+}
+
+/* Contenedor del contenido para dar espacio interno */
+.content-tarjeta {
+    padding: 24px;                  /* Espacio interno para el texto y botón */
+    display: flex;
+    flex-direction: column;
+    align-items: center;            /* Centra el contenido */
+    width: 100%;                    /* Asegura que ocupe todo el ancho */
+    flex-grow: 1;                   /* Empuja el botón al fondo */
+}
+
+.tarjeta-sala h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--accent-secundario); /* Resalta el nombre del juego con naranja */
+}
+
+/* BOTÓN DE ACCIÓN COMPLETAMENTE CENTRADO Y ESTILIZADO */
+.btn-action {
+    display: inline-block;
+    background: var(--gradiente-gamer);
+    color: var(--texto-boton);       /* Vinculado dinámicamente con la variable adaptativa */
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 0;
+    border-radius: 8px;
+    margin-top: auto;               /* Empuja el botón al fondo si las tarjetas tienen alturas distintas */
+    border: none;
+    width: 100%;                    /* Ocupa el ancho completo equilibrado de la tarjeta */
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: opacity 0.2s;
+}
+
+.btn-action:hover {
+    opacity: 0.9;
+}
+
+/* FOCO VISIBLE PARA TECLADO (AMARILLO ELÉCTRICO) */
+*:focus-visible {
+    outline: 3px solid var(--color-foco) !important;
+    outline-offset: 4px;
+}
+
+.error-msg {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+/* ESTADO ADAPTATIVO ACCESIBLE PARA LA SALA DE ESPERA */
+.estado-listo {
+    color: var(--color-exito);
+    font-weight: bold;
+}

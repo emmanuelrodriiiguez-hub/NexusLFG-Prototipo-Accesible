@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby - Sala de Espera - NexusLFG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="nav-links" aria-label="Navegación secundaria">
+            <a href="index.html">← Abandonar e ir al Lobby</a>
+        </nav>
+        <button class="btn-theme" id="btn-theme-toggle">Modo Claro/Oscuro</button>
+    </header>
+
+    <main class="container">
+        <h1>Sala de Espera Activa</h1>
+        
+        <section aria-label="Integrantes" style="background-color: var(--bg-tarjeta); padding:20px; border-radius:12px; margin-bottom:20px;">
+            <h2 style="color:var(--accent-neon); margin-top:0;">Miembros de la Escuadra</h2>
+            <ul style="list-style:none; padding:0; margin:0;">
+                <li style="padding: 8px 0;">🎮 Viper99 <span class="estado-listo" style="margin-left:15px;">✔ Listo</span></li>
+                <li style="padding: 8px 0;">🎮 SageHeal <span class="estado-listo" style="margin-left:15px;">✔ Listo</span></li>
+            </ul>
+        </section>
+
+        <section aria-label="Chat" style="background-color: var(--bg-tarjeta); padding:20px; border-radius:12px;">
+            <h2 style="color:var(--accent-neon); margin-top:0;">Chat táctico</h2>
+            <div id="chat-box" style="height:150px; overflow-y:auto; background:var(--bg-principal); padding:15px; border-radius:8px; border:1px solid #1e293b;" aria-live="polite" role="log">
+                <p><strong style="color:var(--accent-neon);">Viper99:</strong> Buenas, entren al canal de Discord porfa.</p>
+            </div>
+
+            <form id="form-chat" style="display:flex; gap:10px; margin-top:15px;">
+                <label for="chat-message" class="sr-only">Mensaje:</label>
+                <input type="text" id="chat-message" placeholder="Escribe un mensaje..." required style="flex-grow:1;">
+                <button type="submit" class="btn-action" style="width:auto; margin:0; padding:0 25px;">Enviar</button>
+            </form>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
